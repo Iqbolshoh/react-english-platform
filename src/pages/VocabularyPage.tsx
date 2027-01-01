@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Volume2, Star, Filter } from 'lucide-react';
+import { Search, Volume2, Star } from 'lucide-react';
 
 const VocabularyPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');

@@ -9,6 +9,8 @@ const LessonPage: React.FC = () => {
   const { addXP, addCoins } = useUser();
   const [currentSection, setCurrentSection] = useState(0);
   const [completedTasks, setCompletedTasks] = useState<number[]>([]);
+  const [wrongTasks, setWrongTasks] = useState<number[]>([]);
+  const [answers, setAnswers] = useState<Record<number, string>>({});
 
   // Mock lesson data
   const lesson = {
@@ -95,10 +97,22 @@ I have two aunts and one uncle. Aunt Mary lives nearby with her husband and thei
   const handleTaskComplete = (taskIndex: number) => {
     if (!completedTasks.includes(taskIndex)) {
       setCompletedTasks([...completedTasks, taskIndex]);
+      setWrongTasks(wrongTasks.filter(i => i !== taskIndex));
       addXP(10);
       addCoins(2);
     }
   };
+
+  // Only a correct answer completes a task; a wrong one shows a hint instead.
+  const checkAnswer = (taskIndex: number, isCorrect: boolean) => {
+    if (isCorrect) {
+      handleTaskComplete(taskIndex);
+    } else if (!completedTasks.includes(taskIndex) && !wrongTasks.includes(taskIndex)) {
+      setWrongTasks([...wrongTasks, taskIndex]);
+    }
+  };
+
+  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim();
 
   const handleSectionComplete = () => {
     if (currentSection < lesson.sections.length - 1) {
@@ -124,7 +138,7 @@ I have two aunts and one uncle. Aunt Mary lives nearby with her husband and thei
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700">
               <div className="prose dark:prose-invert max-w-none">
-                {currentSectionData.content.split('\n\n').map((paragraph, index) => (
+                {(currentSectionData.content ?? '').split('\n\n').map((paragraph, index) => (
                   <p key={index} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                     {paragraph}
                   </p>
@@ -248,12 +262,17 @@ I have two aunts and one uncle. Aunt Mary lives nearby with her husband and thei
                   <p className="text-gray-700 dark:text-gray-300 mb-4">
                     {task.question}
                   </p>
+                  {wrongTasks.includes(index) && !completedTasks.includes(index) && (
+                    <p className="text-sm text-error-600 dark:text-error-400 mb-3">
+                      Not quite. Try again!
+                    </p>
+                  )}
                   {task.type === 'fill-blank' && (
                     <div className="grid grid-cols-2 gap-2">
                       {task.options?.map((option, optIndex) => (
                         <button
                           key={optIndex}
-                          onClick={() => handleTaskComplete(index)}
+                          onClick={() => checkAnswer(index, optIndex === task.correct)}
                           className="p-3 text-left border border-gray-300 dark:border-gray-600 rounded-lg hover:border-primary-500 transition-colors"
                         >
                           {option}
@@ -266,10 +285,12 @@ I have two aunts and one uncle. Aunt Mary lives nearby with her husband and thei
                       <input
                         type="text"
                         placeholder="Your translation..."
+                        value={answers[index] ?? ''}
+                        onChange={(e) => setAnswers({ ...answers, [index]: e.target.value })}
                         className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                       />
                       <button
-                        onClick={() => handleTaskComplete(index)}
+                        onClick={() => checkAnswer(index, normalize(answers[index] ?? '') === normalize(task.answer ?? ''))}
                         className="mt-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
                       >
                         Check Answer

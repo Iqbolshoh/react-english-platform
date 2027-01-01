@@ -18,6 +18,13 @@ interface UserContextType {
   incrementStreak: () => void;
 }
 
+// Demo goal: IELTS exam six months from the first visit.
+const sixMonthsFromNow = () => {
+  const date = new Date();
+  date.setMonth(date.getMonth() + 6);
+  return date.toISOString().slice(0, 10);
+};
+
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const useUser = () => {
@@ -35,7 +42,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     level: 'A1',
     streak: 27,
     lessonsCompleted: 18,
-    targetDate: '2024-08-15',
+    targetDate: sixMonthsFromNow(),
     currentLessonId: 19,
   });
 

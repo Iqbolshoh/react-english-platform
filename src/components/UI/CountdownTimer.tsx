@@ -24,6 +24,8 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate }) => {
           hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
           minutes: Math.floor((difference / 1000 / 60) % 60),
         });
+      } else {
+        setTimeLeft({ months: 0, days: 0, hours: 0, minutes: 0 });
       }
     };
 

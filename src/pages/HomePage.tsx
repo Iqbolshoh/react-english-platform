@@ -9,6 +9,8 @@ const HomePage: React.FC = () => {
   const { userData } = useUser();
   
   const levelProgress = (userData.xp % 3000) / 3000 * 100;
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const nextLevel = levels[levels.indexOf(userData.level) + 1];
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
@@ -71,8 +73,8 @@ const HomePage: React.FC = () => {
               Level Progress
             </h3>
             <p className="text-gray-600 dark:text-gray-400 mb-4">
-              You're {Math.round(levelProgress)}% through level {userData.level}. 
-              Keep going to reach {userData.level === 'A1' ? 'A2' : 'B1'}!
+              You're {Math.round(levelProgress)}% through level {userData.level}.{' '}
+              {nextLevel ? `Keep going to reach ${nextLevel}!` : 'You are at the top level!'}
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
               <span>{userData.xp % 3000} / 3000 XP</span>

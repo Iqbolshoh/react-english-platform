@@ -29,13 +29,13 @@ It is a **front-end demo**: all data (lessons, words, rewards, the learner's sta
 
 - 🏠 **Home screen** with XP, streak, level and lessons cards, a level progress ring and a big "Start Today's Lesson" button.
 - 📖 **Five-part lessons:** a reading text, a video block, grammar rules with examples, a vocabulary list and practice tasks, with a progress bar and Previous / Next navigation.
-- ✅ **Practice tasks** (fill in the blank, translate, match) that award **+10 XP and +2 coins** per task, and **+50 XP and +10 coins** for finishing a lesson.
+- ✅ **Practice tasks** (fill in the blank, translate, match); a wrong option or translation shows "Not quite. Try again!", a right one awards **+10 XP and +2 coins** per task, and **+50 XP and +10 coins** for finishing a lesson.
 - 🔤 **Vocabulary book** with live search over words and meanings, a ⭐ "saved words" tab and an empty state.
 - 📊 **Dashboard** with stat cards, level and course progress rings (180-lesson course), learning statistics and a "Time to IELTS Goal" countdown.
 - 🏆 **Rewards page:** achievements, a coin-based reward store (buttons turn off when you can't afford an item) and the A1 → C2 level system.
 - 🛠 **Admin panel** (UI only) with tabs for lessons and vocabulary and a "Create New Lesson" form.
 - 🌗 **Light and dark theme**, remembered in `localStorage`.
-- 📱 **Mobile-first layout** with a bottom tab bar on small screens.
+- 🧭 **Top navigation bar** on desktop and a 📱 **bottom tab bar** on phones and tablets.
 
 ## 📸 Screenshots
 
@@ -55,7 +55,7 @@ It is a **front-end demo**: all data (lessons, words, rewards, the learner's sta
 | :---: | :---: |
 | ![Lesson grammar](./screenshots/05-lesson-grammar.webp) | ![Lesson vocabulary](./screenshots/06-lesson-vocabulary.webp) |
 
-| Practice tasks | A task done (+10 XP) |
+| A wrong answer | A right answer (+10 XP) |
 | :---: | :---: |
 | ![Lesson tasks](./screenshots/07-lesson-tasks.webp) | ![Lesson task done](./screenshots/08-lesson-task-done.webp) |
 

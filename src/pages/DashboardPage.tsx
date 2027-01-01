@@ -1,5 +1,6 @@
 import React from 'react';
-import { Calendar, Flame, Coins, BookOpen, Target, TrendingUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Flame, Coins, BookOpen, Target, TrendingUp } from 'lucide-react';
 import { useUser } from '../contexts/UserContext';
 import ProgressRing from '../components/UI/ProgressRing';
 import StatsCard from '../components/UI/StatsCard';
@@ -152,10 +153,13 @@ const DashboardPage: React.FC = () => {
           <Target className="h-5 w-5" />
           Take Weekly Test
         </button>
-        <button className="bg-secondary-600 hover:bg-secondary-700 text-white rounded-xl p-4 transition-colors duration-300 flex items-center justify-center gap-2">
+        <Link
+          to="/vocabulary"
+          className="bg-secondary-600 hover:bg-secondary-700 text-white rounded-xl p-4 transition-colors duration-300 flex items-center justify-center gap-2"
+        >
           <BookOpen className="h-5 w-5" />
           Review Vocabulary
-        </button>
+        </Link>
       </div>
     </div>
   );
